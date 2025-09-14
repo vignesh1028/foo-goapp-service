@@ -1,0 +1,21 @@
+pipeline {
+    agent any
+    stages {
+        stage('Build') {
+            steps {
+                sh 'go build -o foo-goapp ./cmd/main.go'
+            }
+        }
+        stage('Test') {
+            steps {
+                sh 'go test ./...'
+            }
+        }
+        stage('Docker Build & Push') {
+            steps {
+                sh 'docker build -t your-dockerhub-username/foo-goapp:latest .'
+                sh 'docker push your-dockerhub-username/foo-goapp:latest'
+            }
+        }
+    }
+}

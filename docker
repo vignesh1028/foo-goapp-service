@@ -1,0 +1,9 @@
+FROM golang:1.22 AS builder
+WORKDIR /app
+COPY . .
+RUN go mod tidy && go build -o foo-goapp ./cmd/main.go
+
+FROM gcr.io/distroless/base-debian12
+COPY --from=builder /app/foo-goapp /foo-goapp
+EXPOSE 8088
+CMD ["/foo-goapp"]
